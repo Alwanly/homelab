@@ -2,3 +2,6 @@
 credentials
 
 volumes/
+homelab/pi/.env
+backups/
+__pycache__/
