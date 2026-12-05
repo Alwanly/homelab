@@ -1,7 +1,11 @@
 ---
 - name: Restart DNSCrypt
-  community.docker.docker_container:
-    state: started
-    restart: true
-    name: dnscrypt
-    image: "{{ michae.components.dnscrypt.image }}"
+  community.docker.docker_compose_v2:
+    project_src: "{{ config_dir }}"
+    project_name: homelab
+    files:
+      - compose.yml
+    services:
+      - dnscrypt
+    state: present
+    recreate: always

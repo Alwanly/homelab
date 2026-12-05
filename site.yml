@@ -1,6 +1,6 @@
 ---
-- name: Michae PI Project
-  hosts: michae_pi
+- name: Homelab Project
+  hosts: homelab
   gather_facts: true
   vars_files:
     - secrets.yml
@@ -26,6 +26,20 @@
       subnet: "172.18.0.0/16"
       gateway: "172.18.0.1"
 
+    # DNSCrypt
+    dnscrypt_image: klutchell/dnscrypt-proxy:latest
+    dnscrypt_bind_ip: "172.18.1.100"
+    dnscrypt_bind_dns_port: 54
+    dnscrypt_upstream_dns:
+      - cloudflare
+      - google
+
+    # Pi-hole
+    pihole_image: pihole/pihole:2024.07.0
+    pihole_port: 8003
+    pihole_password: "{{ pihole_dashboard_password }}"
+    pihole_dnscrypt: true
+
   roles:
     # ===> common
     - role: common
@@ -33,51 +47,15 @@
       vars:
         common_config_static_ip: true
 
-    # ===> dashboard
-    # - role: flame
-    #   tags: [common, dashboard]
-    #   vars:
-    #     flame_state: present
-
-    #     # docker image
-    #     flame_image: pawelmalak/flame:multiarch2.3.1
-
-    #     # default password
-    #     flame_password: "{{ flame_dashboard_password }}"
-
-    # ===> networking
+    # ===> service configuration
     - role: dnscrypt
       tags: [networking, security, dnscrypt]
-      vars:
-        dnscrypt_state: present
-
-        # docker image
-        dnscrypt_image: klutchell/dnscrypt-proxy:latest
-
-        # internal docker network config
-        dnscrypt_bind_ip: "172.18.1.100"
-        dnscrypt_bind_dns_port: 54
-
-        # upstream DNS servers
-        dnscrypt_upstream_dns:
-          - cloudflare
-          - google
 
     - role: pihole
       tags: [networking, security, pihole]
-      vars:
-        pihole_state: present
 
-        # docker image
-        pihole_image: pihole/pihole:2024.07.0
-
-        # web UI access
-        pihole_port: 8003
-        pihole_password: "{{ pihole_dashboard_password }}" # defined in secrets.yml
-
-        # enable DNSCrypt integration
-        # this config can only be enabled for first time installation
-        pihole_dnscrypt: true
+    - role: homelab
+      tags: [homelab, networking, security]
 
     # # ===> cctv
     # - role: shinobi
