@@ -2,7 +2,7 @@
 
 The always-on Raspberry Pi (`michae`) runs Pi-hole and Portainer. The Windows PC (`QWER-PC`) has a separate Portainer dashboard and can be woken by the Pi. The work laptop (`deval`) and Android phone (`Neverland`) are clients.
 
-The files in this directory are the new setup. The root `start.sh` and `stop.sh`, and the existing Nginx, DNSCrypt, Pi-hole, Nextcloud, and Shinobi files, are **legacy** and are not part of this setup. Do not use the legacy scripts to operate the new stack.
+The files in this directory are the new setup. The root `start.sh` and `stop.sh`, and the existing Nginx, DNSCrypt, Pi-hole, Nextcloud, and Shinobi files, are **legacy** and are not part of this setup. Do not use the legacy scripts to operate the new stack. The root Ansible playbook is a separate deployment; do not run it alongside this Pi stack on the same host. Both publish DNS ports, and the playbook can remove an existing `pihole` container.
 
 ## Before starting
 

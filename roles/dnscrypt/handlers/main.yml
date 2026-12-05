@@ -1,0 +1,11 @@
+---
+- name: Restart DNSCrypt
+  community.docker.docker_compose_v2:
+    project_src: "{{ config_dir }}"
+    project_name: homelab
+    files:
+      - compose.yml
+    services:
+      - dnscrypt
+    state: present
+    recreate: always

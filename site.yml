@@ -1,0 +1,89 @@
+---
+- name: Homelab Project
+  hosts: homelab
+  gather_facts: true
+  vars_files:
+    - secrets.yml
+  vars:
+    # Location where configuration files be stored.
+    # Note: ALWAYS USE ABSOLUTE PATH
+    config_dir: /media/primary/michae-pi
+
+    # Timezone
+    timezone: Asia/Jakarta
+
+    # Flame dashboard
+    flame_hostname: 192.168.101.200
+
+    # Docker
+    docker_user:
+      uid: "1000"
+      gid: "1000"
+
+    docker_network:
+      name: mainnet
+      driver: bridge
+      subnet: "172.18.0.0/16"
+      gateway: "172.18.0.1"
+
+    # DNSCrypt
+    dnscrypt_image: klutchell/dnscrypt-proxy:latest
+    dnscrypt_bind_ip: "172.18.1.100"
+    dnscrypt_bind_dns_port: 54
+    dnscrypt_upstream_dns:
+      - cloudflare
+      - google
+
+    # Pi-hole
+    pihole_image: pihole/pihole:2024.07.0
+    pihole_port: 8003
+    pihole_password: "{{ pihole_dashboard_password }}"
+    pihole_dnscrypt: true
+
+  roles:
+    # ===> common
+    - role: common
+      tags: [common]
+      vars:
+        common_config_static_ip: true
+
+    # ===> service configuration
+    - role: dnscrypt
+      tags: [networking, security, dnscrypt]
+
+    - role: pihole
+      tags: [networking, security, pihole]
+
+    - role: homelab
+      tags: [homelab, networking, security]
+
+    # # ===> cctv
+    # - role: shinobi
+    #   tags: [cctv,security, shinobi]
+    #   vars:
+    #     shinobi_state: absent
+
+    #     # docker image
+    #     shinobi_image: shinobi:latest
+
+    #     # web UI access
+    #     shinobi_port: 8004
+
+    #     # MySQL database
+    #     shinobi_mysql: true
+    #     shinobi_mysql_user: "{{ shinobi_mysql_user }}" # defined in secrets.yml
+    #     shinobi_mysql_password: "{{ shinobi_mysql_password }}" # defined in secrets.yml
+    #     shinobi_mysql_db: db_shinobi
+
+    # # ===> database
+    # - role: mysql
+    #   tags: [database]
+    #   vars:
+    #     mysql_state:  absent
+
+    #     # docker image
+    #     mysql_image: mysql:8.0
+
+    #     # database root user
+    #     mysql_root_user: root
+    #     mysql_root_password: "{{ mysql_root_password }}" # defined in secrets.yml
