@@ -1,0 +1,29 @@
+name: michae-homelab
+
+services:
+  pihole:
+    image: pihole/pihole:2026.11.0
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-Asia/Jakarta}
+      FTLCONF_dns_listeningMode: ALL
+      FTLCONF_dns_upstreams: "1.1.1.1;1.0.0.1"
+    ports:
+      - "${PI_LAN_IP:?Set PI_LAN_IP in homelab/pi/.env}:53:53/tcp"
+      - "${PI_LAN_IP:?Set PI_LAN_IP in homelab/pi/.env}:53:53/udp"
+      - "${PI_LAN_IP:?Set PI_LAN_IP in homelab/pi/.env}:8080:80/tcp"
+    volumes:
+      - pihole_data:/etc/pihole
+
+  portainer:
+    image: portainer/portainer-ce:lts
+    restart: unless-stopped
+    ports:
+      - "${PI_LAN_IP:?Set PI_LAN_IP in homelab/pi/.env}:9443:9443/tcp"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - portainer_data:/data
+
+volumes:
+  pihole_data:
+  portainer_data:

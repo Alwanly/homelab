@@ -1,2 +1,8 @@
+credentials
+
+volumes/
+homelab/pi/.env
+backups/
+__pycache__/
 secrets.yml
 secrets_pass

@@ -1,0 +1,16 @@
+services:
+  nextcloud:
+    image: nextcloud
+    container_name: nextcloud
+    volumes:
+      - nextcloud:/var/www/html
+      - ./config/config.php:/var/www/html/config/config.php
+    environment:
+      - MYSQL_PASSWORD=example
+      - MYSQL_DATABASE=nextcloud
+      - MYSQL_USER=nextcloud
+      - MYSQL_HOST=your_existing_db_host
+
+volumes:
+  nextcloud:
+    driver: local
