@@ -1,7 +1,0 @@
----
-- name: Restart Mysql
-  community.docker.docker_container:
-    state: started
-    restart: true
-    name: mysql
-    image: "{{ michae.components.mysql.image }}"

@@ -1,9 +1,0 @@
----
-- name: Create config directory
-  ansible.builtin.file:
-    path: "{{ config_dir }}/pihole/{{ item }}"
-    state: directory
-    mode: "0775"
-  loop:
-    - etc
-    - dnsmasq.d
